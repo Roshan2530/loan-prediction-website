@@ -1,0 +1,207 @@
+* { box-sizing: border-box; }
+
+:root{
+  /* Theme */
+  --bg: #eef2ff;                 /* page background */
+  --panel: rgba(15,23,42,.06);   /* soft panel tint */
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+
+  --accent: #2b2b45;             /* primary button/nav */
+  --accent2: #111827;
+  --border: rgba(15,23,42,.12);
+
+  --success-bg: #e6f7ec;
+  --success-text: #166534;
+  --success-border: #4CAF50;
+
+  --error-bg: #ffecec;
+  --error-text: #c0392b;
+  --error-border: #e74c3c;
+
+  --shadow: 0 12px 30px rgba(0,0,0,0.18);
+  --radius: 14px;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Main big box */
+.container {
+  width: 900px;
+  height: 520px;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  border: 1px solid rgba(229,231,235,.9);
+}
+
+/* LEFT SIDE */
+.left-panel {
+  width: 40%;
+  background: linear-gradient(180deg, rgba(15,23,42,.08), rgba(15,23,42,.04));
+  color: var(--text);
+  padding: 40px;
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+.left-panel h2 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.left-panel p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* Left buttons */
+.outline-btn {
+  width: 70%;
+  margin: 0 auto;
+  padding: 12px 22px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.8);
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 800;
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.outline-btn:hover {
+  background: rgba(255,255,255,1);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(15,23,42,.10);
+}
+
+/* RIGHT SIDE */
+.right-panel {
+  width: 60%;
+  position: relative;
+  background: var(--card);
+  overflow: hidden;
+}
+
+/* Message floating (doesn't shift layout) */
+.msg {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70%;
+  max-width: 520px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-weight: 800;
+  text-align: center;
+  z-index: 10;
+  border: 1px solid var(--border);
+}
+
+/* SUCCESS - GREEN */
+.msg.success {
+  background: var(--success-bg);
+  color: var(--success-text);
+  border-color: var(--success-border);
+}
+
+/* ERROR - RED */
+.msg.error {
+  background: var(--error-bg);
+  color: var(--error-text);
+  border-color: var(--error-border);
+}
+
+/* Slider wrapper (2 pages stacked) */
+.forms-wrapper {
+  width: 100%;
+  height: 200%;
+  transform: translateY(0%); /* Default shows FIRST form */
+  transition: transform 0.6s ease-in-out;
+}
+
+/* When signup-active -> show SECOND form */
+.container.signup-active .forms-wrapper {
+  transform: translateY(-50%);
+}
+
+/* Each page */
+.form-box {
+  height: 50%;
+  width: 100%;
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.form-box h2 {
+  margin: 0 0 18px;
+  font-size: 28px;
+  color: var(--text);
+}
+
+/* Form elements */
+.form-box form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Inputs */
+.form-box input {
+  width: 70%;
+  max-width: 420px;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid rgba(203,213,225,1);
+  border-radius: 10px;
+  outline: none;
+  background: rgba(248,250,252,1);
+  transition: border .15s ease, box-shadow .15s ease;
+}
+.form-box input:focus{
+  border-color: rgba(99,102,241,.55);
+  box-shadow: 0 0 0 4px rgba(99,102,241,.18);
+}
+
+/* Buttons */
+.form-box button {
+  width: 70%;
+  max-width: 420px;
+  padding: 12px;
+  margin-top: 12px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 900;
+  letter-spacing: .3px;
+  transition: transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+}
+.form-box button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(15,23,42,.18);
+  opacity: .96;
+}

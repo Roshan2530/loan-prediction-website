@@ -1,0 +1,139 @@
+/* =========================
+   EMI CALCULATOR (Apply style)
+========================= */
+#emi{
+  margin-top: 30px;
+
+  scroll-margin-top: 120px; /* prevents navbar overlap on scroll */
+}
+.emi-wrap{
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0 5px; 
+/* prevent navbar overlap */
+}
+
+.emi-card{
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 22px;
+  background: rgba(255,255,255,.92);
+  border-radius: 22px;
+  padding: 24px;
+  border: 1px solid rgba(229,231,235,.9);
+  box-shadow: 0 18px 55px rgba(15,23,42,.12);
+  backdrop-filter: blur(10px);
+}
+
+/* LEFT */
+.emi-aside{
+  background: rgba(109,40,217,.06);
+  border: 1px solid rgba(109,40,217,.15);
+  border-radius: 18px;
+  padding: 22px;
+}
+
+.emi-badge{
+  display:inline-block;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(109,40,217,.12);
+  border: 1px solid rgba(109,40,217,.22);
+  font-size: 12px;
+  font-weight: 900;
+  color: #4c1d95;
+  margin-bottom: 12px;
+}
+
+.emi-aside h2{
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+.emi-aside p{
+  color: var(--muted);
+  font-weight: 700;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.emi-box{
+  background: rgba(255,255,255,.85);
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid rgba(15,23,42,.08);
+}
+
+.emi-row{
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 6px;
+  border-bottom: 1px dashed rgba(15,23,42,.12);
+  font-weight: 800;
+  color: var(--text);
+}
+.emi-row:last-child{ border-bottom: none; }
+
+.emi-bar{
+  margin-top: 14px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(15,23,42,.10);
+  overflow: hidden;
+}
+
+.emi-fill{
+  height: 100%;
+  border-radius: 999px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--cta1), var(--cta2));
+  transition: width .35s ease;
+}
+
+.emi-label{
+  margin-top: 10px;
+  display:flex;
+  justify-content: space-between;
+  font-weight: 900;
+  color: var(--text);
+}
+
+.emi-hint{
+  margin-top: 12px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.emi-tips{
+  margin-top: 12px;
+  padding-left: 18px;
+  display: grid;
+  gap: 10px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* RIGHT */
+.emi-form{
+  border-radius: 22px;
+  padding: 22px; /* ✅ fixed (80 was too big) */
+  background: rgba(255,255,255,.92);
+  border: 1px solid rgba(229,231,235,.9);
+}
+
+.emi-form h3{
+  font-size: 22px;
+  margin: 6px 0 16px;
+}
+
+/* ✅ make form-grid consistent */
+.emi-form .form-grid{
+  display: grid;
+  gap: 14px;
+}
+
+@media (max-width: 900px){
+  .emi-card{ grid-template-columns: 1fr; }
+  .emi-form{ padding: 18px; }  /* ✅ not 0 */
+}

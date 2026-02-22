@@ -1,0 +1,190 @@
+/* =========================
+   MY APPLICATIONS (Apply style)
+========================= */
+
+#my-apps{
+  margin-top: 30px;
+
+  scroll-margin-top: 120px;
+}
+
+/* container like apply-wrap */
+.apps-wrap{
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0 5px; 
+}
+
+.apps-card{
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 22px;
+  background: rgba(255,255,255,.92);
+  border-radius: 22px;
+  padding: 24px;
+  border: 1px solid rgba(229,231,235,.9);
+  box-shadow: 0 18px 55px rgba(15,23,42,.12);
+  backdrop-filter: blur(10px);
+}
+
+/* LEFT */
+.apps-aside{
+  background: rgba(109,40,217,.06);
+  border: 1px solid rgba(109,40,217,.15);
+  border-radius: 18px;
+  padding: 22px;
+}
+
+.apps-badge{
+  display:inline-block;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(109,40,217,.12);
+  border: 1px solid rgba(109,40,217,.22);
+  font-size: 12px;
+  font-weight: 900;
+  color: #4c1d95;
+  margin-bottom: 12px;
+}
+
+.apps-aside h2{
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+.apps-aside p{
+  color: var(--muted);
+  font-weight: 700;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.apps-box{
+  background: rgba(255,255,255,.85);
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid rgba(15,23,42,.08);
+}
+
+.apps-row{
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 6px;
+  border-bottom: 1px dashed rgba(15,23,42,.12);
+  font-weight: 800;
+  color: var(--text);
+}
+.apps-row:last-child{ border-bottom: none; }
+
+.apps-bar{
+  margin-top: 14px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(15,23,42,.10);
+  overflow: hidden;
+}
+
+.apps-fill{
+  height: 100%;
+  border-radius: 999px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--cta1), var(--cta2));
+  transition: width .35s ease;
+}
+
+.apps-label{
+  margin-top: 10px;
+  display:flex;
+  justify-content: space-between;
+  font-weight: 900;
+  color: var(--text);
+}
+
+.apps-hint{
+  margin-top: 12px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.apps-tips{
+  margin-top: 12px;
+  padding-left: 18px;
+  display: grid;
+  gap: 10px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* RIGHT */
+.apps-table{
+  border-radius: 22px;
+  padding: 18px;
+  background: rgba(255,255,255,.92);
+  border: 1px solid rgba(229,231,235,.9);
+}
+
+.apps-table h3{
+  font-size: 22px;
+  margin: 6px 0 6px;
+}
+
+.apps-subtitle{
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.table-wrap{
+  overflow:auto;
+  border-radius: 16px;
+  border: 1px solid rgba(15,23,42,.08);
+  background: rgba(255,255,255,.85);
+}
+
+.table{
+  width:100%;
+  border-collapse: collapse;
+}
+
+.table th, .table td{
+  padding: 12px 12px;
+  text-align:left;
+  border-bottom: 1px solid rgba(15,23,42,.08);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.table th{
+  background: rgba(109,40,217,.08);
+  font-weight: 900;
+  color: #4c1d95;
+}
+
+.table tr:hover td{
+  background: rgba(109,40,217,.04);
+}
+
+.badge{
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900;
+  border: 1px solid rgba(15,23,42,.06);
+}
+
+.badge.pending{ background: rgba(245,158,11,.15); color: #8a6d00; }
+.badge.approved{ background: rgba(34,197,94,.15); color:#166534; }
+.badge.rejected{ background: rgba(239,68,68,.15); color:#991b1b; }
+
+.btn-sm{
+  padding: 8px 12px;
+  font-size: 13px;
+  border-radius: 12px;
+}
+
+@media (max-width: 900px){
+  .apps-card{ grid-template-columns: 1fr; }
+  .apps-table{ padding: 12px; }
+  #my-apps{ margin-top: 40px; margin-bottom: 40px; }
+}

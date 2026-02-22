@@ -1,0 +1,277 @@
+:root{
+  --bg: #eef2ff;
+  --text: #0f172a;
+  --muted: #6b7280;
+
+  --cta1: #6d28d9;
+  --cta2: #4f46e5;
+
+  --glass: rgba(255,255,255,.72);
+  --glass-strong: rgba(255,255,255,.86);
+  --line: rgba(15,23,42,.10);
+
+  --shadow: 0 18px 55px rgba(15,23,42,.14);
+  --radius: 18px;
+
+  --nav-h: 72px;
+  --nav-gap-top: 18px; /* distance from top */
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+
+body{
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+
+  /* IMPORTANT: give space so content doesn't hide behind navbar */
+  padding-top: calc(var(--nav-h) + var(--nav-gap-top) + 60px);
+}
+
+/* ✅ FIXED TOP WRAPPER */
+.nav-wrap{
+  position: fixed;
+  top: var(--nav-gap-top);
+  left: 0;
+  width: 100%;
+  z-index: 9999;
+
+  display: flex;
+  justify-content: center;
+  padding: 0 16px;
+}
+
+/* ✅ NAV CONTAINER */
+.nav{
+  width: min(1450px, 100%);
+  height: var(--nav-h);
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 14px;
+
+  padding: 10px 16px;
+  border-radius: var(--radius);
+
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,.78),
+    rgba(255,255,255,.62)
+  );
+  border: 1px solid rgba(255,255,255,.55);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  box-shadow: var(--shadow);
+}
+
+/* Brand */
+.brand{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  text-decoration:none;
+  color: var(--text);
+  font-weight: 900;
+}
+
+.brand__logo{
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.brand__name{
+  font-size: 18px;
+  letter-spacing: .2px;
+}
+
+/* Links layout */
+.links{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+}
+
+/* ✅ Base link styles */
+.links a{
+  text-decoration:none;
+  color: var(--muted);
+  font-weight: 800;
+  font-size: 13px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  transition: background .15s ease, color .15s ease, transform .15s ease;
+}
+
+/* ✅ Normal hover ONLY for non-CTA + non-logout */
+.links a:not(.cta):not(.logout):hover{
+  background: rgba(15,23,42,.06);
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+/* ✅ Active style ONLY for non-CTA + non-logout */
+.links a:not(.cta):not(.logout).active{
+  background: rgba(109,40,217,.12);
+  color: #2b1367;
+  border: 1px solid rgba(109,40,217,.18);
+}
+
+/* =========================
+   ✅ CTA Button (Apply Now)
+   ========================= */
+.cta{
+  margin-left: 6px;
+  padding: 10px 14px !important;
+  border-radius: 999px !important;
+
+  color: #fff !important;
+  background: linear-gradient(90deg, var(--cta1), var(--cta2)) !important;
+
+  border: 1px solid rgba(255,255,255,.18);
+  box-shadow: 0 14px 30px rgba(79,70,229,.25);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: transform .25s ease, box-shadow .25s ease;
+  will-change: transform;
+}
+
+/* ✅ CTA hover (pop + glow) */
+.links a.cta:hover{
+  background: linear-gradient(90deg, var(--cta1), var(--cta2)) !important;
+  color: #fff !important;
+
+  transform: translateY(-6px) scale(1.06);
+  box-shadow:
+    0 20px 40px rgba(79,70,229,.35),
+    0 0 18px rgba(109,40,217,.45);
+}
+
+/* ✅ CTA press effect */
+.links a.cta:active{
+  transform: translateY(-2px) scale(1.03);
+}
+
+/* Logout */
+.logout{
+  font-size: 18px;
+  padding: 10px 12px !important;
+  border-radius: 999px !important;
+  color: var(--text) !important;
+  background: var(--glass-strong);
+  border: 1px solid rgba(15,23,42,.10);
+}
+
+/* Burger */
+.burger{
+  display:none;
+  border:none;
+  background: transparent;
+  cursor:pointer;
+  padding: 10px;
+}
+
+.burger span{
+  display:block;
+  width: 26px;
+  height: 3px;
+  background: var(--text);
+  margin: 5px 0;
+  border-radius: 999px;
+  transition: transform .2s ease, opacity .2s ease;
+}
+
+.burger.open span:nth-child(1){ transform: translateY(8px) rotate(45deg); }
+.burger.open span:nth-child(2){ opacity: 0; }
+.burger.open span:nth-child(3){ transform: translateY(-8px) rotate(-45deg); }
+
+/* Mobile dropdown */
+@media (max-width: 900px){
+  .burger{ display:block; }
+
+  .links{
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    top: calc(var(--nav-h) + 12px);
+
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+
+    background: var(--glass);
+    border: 1px solid rgba(229,231,235,.9);
+    border-radius: 16px;
+    padding: 12px;
+
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: max-height .35s ease, opacity .25s ease, transform .25s ease;
+    z-index: 9999;
+  }
+
+  .links.open{
+    max-height: 420px;
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* =========================
+   FORCE CTA LOOK (FIX)
+   Put this at the END of CSS
+   ========================= */
+
+header.nav-wrap .nav .links a.cta{
+  /* reset anything making it faded */
+  opacity: 1 !important;
+  filter: none !important;
+  pointer-events: auto !important;
+
+  /* pill look */
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  padding: 10px 16px !important;
+  border-radius: 999px !important;
+
+  /* keep text white */
+  color: #fff !important;
+  text-decoration: none !important;
+
+  /* force gradient */
+  background-color: #5b2be0 !important; /* fallback */
+  background-image: linear-gradient(90deg, var(--cta1), var(--cta2)) !important;
+  background-repeat: no-repeat !important;
+
+  border: 1px solid rgba(255,255,255,.18) !important;
+  box-shadow: 0 14px 30px rgba(79,70,229,.25) !important;
+
+  transition: transform .25s ease, box-shadow .25s ease !important;
+}
+
+/* CTA hover (pop + glow) */
+header.nav-wrap .nav .links a.cta:hover{
+  opacity: 1 !important;
+  filter: none !important;
+
+  transform: translateY(-6px) scale(1.06) !important;
+  box-shadow:
+    0 20px 40px rgba(79,70,229,.35),
+    0 0 18px rgba(109,40,217,.45) !important;
+}
+
+/* prevent "active" link styling from touching CTA */
+header.nav-wrap .nav .links a.cta.active{
+  background-image: linear-gradient(90deg, var(--cta1), var(--cta2)) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255,255,255,.18) !important;
+}

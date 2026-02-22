@@ -1,0 +1,138 @@
+.profile-wrap{
+  padding: 30px 16px 100px;
+  display:flex;
+  justify-content:center;
+}
+
+.profile-card{
+  width: 100%;
+  max-width: 900px;   /* 🔥 bigger */
+  background: rgba(255,255,255,.95);
+  border-radius: 26px;
+  padding: 50px;      /* 🔥 more padding */
+  border: 1px solid rgba(229,231,235,.9);
+  box-shadow: 0 25px 70px rgba(15,23,42,.15);
+  backdrop-filter: blur(10px);
+}
+
+.profile-header{
+  text-align:center;
+  margin-bottom: 40px;
+}
+
+.profile-avatar{
+  width: 120px;       /* 🔥 bigger avatar */
+  height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, var(--cta1), var(--cta2));
+  color: #fff;
+  font-size: 48px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin: 0 auto 18px;
+  font-weight: 900;
+}
+
+.profile-header h2{
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.profile-header p{
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.form-group{
+  margin-bottom: 26px;
+}
+
+.form-group label{
+  display:block;
+  font-weight: 800;
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.form-group input{
+  width:100%;
+  padding: 16px 18px;   /* 🔥 bigger input */
+  border-radius: 14px;
+  border: 1px solid rgba(15,23,42,.15);
+  font-size: 15px;
+  font-weight: 700;
+  outline: none;
+  transition: .2s;
+}
+
+.form-group input:focus{
+  border-color: var(--cta1);
+  box-shadow: 0 0 0 4px rgba(109,40,217,.15);
+}
+
+.form-actions{
+  margin-top: 30px;
+  text-align:center;
+}
+
+.btn-primary{
+  padding: 14px 40px;
+  font-size: 15px;
+  border-radius: 999px;
+  border:none;
+  font-weight: 900;
+  cursor:pointer;
+  color:#fff;
+  background: linear-gradient(90deg, var(--cta1), var(--cta2));
+  transition:.2s;
+}
+
+.btn-primary:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(79,70,229,.3);
+}
+
+.success-msg{
+  display:none;
+  margin-top: 18px;
+  text-align:center;
+  color: green;
+  font-weight: 800;
+}
+.profile-page{
+  background: url("../assets/hero-bg.jpg") center/cover no-repeat fixed;
+  min-height: 100vh;
+  padding-top: 90px; /* fixed navbar space */
+}
+.back-btn{
+  font-size: 22px;
+  font-weight: 900;
+  text-decoration: none;
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 12px;
+  margin-right: 12px;
+  transition: .2s;
+}
+
+.back-btn:hover{
+  background: rgba(109,40,217,.12);
+  color: var(--cta1);
+}
+
+.back_logo{
+  font-size: 28px;
+  cursor: pointer;
+  transition: transform .2s ease, color .2s ease;
+  margin-right: 20px;
+}
+
+.back_logo:hover{
+  transform: translateX(-4px);
+}
+
+.back_logo:active{
+  color: black;   /* ✅ semicolon added */
+}

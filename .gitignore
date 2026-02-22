@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+*.pkl
+*.pk
+venv/
+
+# Environment files
+.env
+
+# Database credentials
+db.php
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# WAMP temp files
+.well-known/

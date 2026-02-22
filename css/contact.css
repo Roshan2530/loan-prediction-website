@@ -1,0 +1,195 @@
+/* =========================
+   CONTACT US (Apply Loan style)
+========================= */
+
+/* same scroll offset as other sections */
+#contact{
+  margin-top: 30px;
+  scroll-margin-top: 120px;
+}
+
+/* container like apply-wrap */
+.contact-wrap{
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0 5px; 
+}
+
+/* card */
+.contact-card{
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 22px;
+  background: rgba(255,255,255,.92);
+  border-radius: 22px;
+  padding: 24px;
+  border: 1px solid rgba(229,231,235,.9);
+  box-shadow: 0 18px 55px rgba(15,23,42,.12);
+  backdrop-filter: blur(10px);
+}
+
+/* LEFT */
+.contact-aside{
+  background: rgba(109,40,217,.06);
+  border: 1px solid rgba(109,40,217,.15);
+  border-radius: 18px;
+  padding: 22px;
+}
+
+.contact-badge{
+  display:inline-block;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(109,40,217,.12);
+  border: 1px solid rgba(109,40,217,.22);
+  font-size: 12px;
+  font-weight: 900;
+  color: #4c1d95;
+  margin-bottom: 12px;
+}
+
+.contact-aside h2{
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+.contact-aside p{
+  color: var(--muted);
+  font-weight: 700;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.contact-box{
+  background: rgba(255,255,255,.85);
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid rgba(15,23,42,.08);
+}
+
+.contact-row{
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 6px;
+  border-bottom: 1px dashed rgba(15,23,42,.12);
+  font-weight: 800;
+  color: var(--text);
+}
+.contact-row:last-child{ border-bottom:none; }
+
+.contact-bar{
+  margin-top: 14px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(15,23,42,.10);
+  overflow: hidden;
+}
+
+.contact-fill{
+  height: 100%;
+  border-radius: 999px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--cta1), var(--cta2));
+  transition: width .35s ease;
+}
+
+.contact-label{
+  margin-top: 10px;
+  display:flex;
+  justify-content: space-between;
+  font-weight: 900;
+  color: var(--text);
+}
+
+.contact-tips{
+  margin-top: 12px;
+  padding-left: 18px;
+  display: grid;
+  gap: 10px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* RIGHT */
+.contact-form{
+  border-radius: 22px;
+  padding: 22px;
+  background: rgba(255,255,255,.92);
+  border: 1px solid rgba(229,231,235,.9);
+}
+
+.contact-form h3{ font-size: 22px; margin: 6px 0 6px; }
+.contact-subtitle{ margin: 0 0 14px; color: var(--muted); font-weight: 700; }
+
+/* ✅ use separate grid class so it doesn't conflict with other sections */
+.contact-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.field{ display:flex; flex-direction:column; gap: 6px; }
+.field.full{ grid-column: 1 / -1; }
+
+.field label{ font-weight: 800; font-size: 13px; color: var(--text); }
+
+.contact-grid input,
+.contact-grid select,
+.contact-grid textarea{
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(15,23,42,.14);
+  background: rgba(255,255,255,.9);
+  outline: none;
+  font-weight: 700;
+  color: var(--text);
+  transition: box-shadow .2s, border-color .2s;
+}
+
+.contact-grid input:focus,
+.contact-grid select:focus,
+.contact-grid textarea:focus{
+  border-color: rgba(109,40,217,.45);
+  box-shadow: 0 0 0 3px rgba(109,40,217,.14);
+}
+
+.err{
+  font-size: 12px;
+  font-weight: 800;
+  color: #b91c1c;
+  min-height: 14px;
+}
+
+.form-actions{
+  display:flex;
+  gap: 10px;
+  align-items:center;
+}
+.form-actions.full{ grid-column: 1 / -1; }
+
+.form-hint{
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 13px;
+}
+.form-hint.full{ grid-column: 1 / -1; }
+
+/* Toast */
+.toast{
+  display:none;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(34,197,94,.25);
+  background: rgba(34,197,94,.10);
+  font-weight: 900;
+  color: #166534;
+}
+.toast.full{ grid-column: 1 / -1; }
+.toast.show{ display:block; }
+
+@media (max-width: 900px){
+  .contact-card{ grid-template-columns: 1fr; }
+  .contact-grid{ grid-template-columns: 1fr; }
+}
